@@ -49,8 +49,6 @@ RESULT_REGISTRY = {
     "setMyCommands": ResultSpec(result_type=bool),
     "getMyCommands": ResultSpec(BotCommand, is_list=True),
     "deleteMyCommands": ResultSpec(result_type=bool),
-    # getMyName and getMyDescription keep their raw results until their
-    # response schemas are confirmed in the current official documentation.
     "getChat": ResultSpec(ChatFullInfo),
     "createForumTopic": ResultSpec(ForumTopic),
     "editForumTopic": ResultSpec(result_type=bool),
