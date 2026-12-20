@@ -131,6 +131,16 @@ RESULT_REGISTRY_BY_CASEFOLD = {
     for name, spec in RESULT_REGISTRY.items()
 }
 
+BUSINESS_API_METHODS = frozenset({
+    "getme",
+    "sendmessage",
+    "forwardmessage",
+    "sendphoto",
+    "sendvideo",
+    "sendaudio",
+    "senddocument",
+})
+
 class BaleClient:
     """Low-level asynchronous client for the official Bale Bot API."""
 
@@ -320,7 +330,11 @@ class BaleClient:
         if not isinstance(business, bool):
             raise TypeError("business must be a bool.")
 
-        
+        if business and method.casefold() not in BUSINESS_API_METHODS:
+            raise ValueError(
+                f"{method} is not supported by Bale Business API."
+            )
+
         verb = http_method.upper()
 
         if verb not in {"GET", "POST"}:
@@ -361,6 +375,24 @@ class BaleClient:
                 raise ValueError(
                     "File uploads require POST requests."
                 )
+
+            if business:
+                if files:
+                    raise ValueError(
+                        "Bale Business API file methods accept file_id only; "
+                        "multipart uploads are not supported."
+                    )
+
+                for field in ("photo", "video", "audio", "document"):
+                    value = values.get(field)
+                    if (
+                        isinstance(value, str)
+                        and value.lower().startswith(("http://", "https://"))
+                    ):
+                        raise ValueError(
+                            "Bale Business API file methods accept file_id "
+                            "only; URL-based file sending is not supported."
+                        )
 
             url = self._endpoint(method, business=business)
 
