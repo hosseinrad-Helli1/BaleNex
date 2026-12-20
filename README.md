@@ -97,7 +97,7 @@ A string passed as `photo`, `document`, or another file parameter is sent as a B
 
 ## Business API
 
-The official documentation describes a separate base path for Business API methods. Use the `business=True` option:
+The official documentation describes a separate base path for Business API methods. Use the `business=True` option. BaleNex also enforces the documented seven-method allowlist and rejects URL-based or multipart file transfers on this route, because Business API file methods accept `file_id` only:
 
 ```python
 await bot.call(
