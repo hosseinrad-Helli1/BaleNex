@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from .base import TelegramObject
 
@@ -22,6 +23,7 @@ class KeyboardButton(TelegramObject):
     request_contact: bool | None = None
     request_location: bool | None = None
     web_app: WebAppInfo | None = None
+    style: str | None = None
 
 
 @dataclass
@@ -36,6 +38,8 @@ class InlineKeyboardButton(TelegramObject):
     callback_data: str | None = None
     web_app: WebAppInfo | None = None
     copy_text: CopyTextButton | None = None
+    style: str | None = None
+    disabled: dict[str, Any] | None = None
 
 
 @dataclass
