@@ -21,7 +21,11 @@ from .media import (
 from .contact import Contact
 from .location import Location
 
-from .keyboard import InlineKeyboardMarkup
+from .keyboard import (
+    InlineKeyboardMarkup,
+    ReplyKeyboardMarkup,
+    ReplyKeyboardRemove,
+)
 
 from .payment import Invoice, SuccessfulPayment
 from .webapp import WebAppData
@@ -57,7 +61,7 @@ class Message(TelegramObject):
     edit_date: int | None = None
     media_group_id: str | None = None
 
-    reply_markup: InlineKeyboardMarkup | None = None
+    reply_markup: InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | None = None
 
     text: str | None = None
     entities: list[MessageEntity] | None = None
