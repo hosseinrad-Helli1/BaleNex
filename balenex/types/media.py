@@ -82,3 +82,11 @@ class Sticker(TelegramObject):
     width: int
     height: int
     file_size: int | None = None
+
+
+@dataclass
+class StickerSet(TelegramObject):
+    name: str
+    title: str
+    stickers: list[Sticker]
+    thumbnail: PhotoSize | None = None
