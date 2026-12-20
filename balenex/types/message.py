@@ -25,6 +25,7 @@ from .keyboard import InlineKeyboardMarkup
 
 from .payment import Invoice, SuccessfulPayment
 from .webapp import WebAppData
+from .forum import ForumTopicCreated
 
 @dataclass
 class MessageEntity(TelegramObject):
@@ -42,6 +43,7 @@ class Message(TelegramObject):
     message_id: int
     date: int
     chat: Chat
+    message_thread_id: int | None = None
 
     from_user: User | None = None
     sender_chat: Chat | None = None
@@ -76,6 +78,7 @@ class Message(TelegramObject):
     invoice: Invoice | None = None
     successful_payment: SuccessfulPayment | None = None
     web_app_data: WebAppData | None = None
+    forum_topic_created: ForumTopicCreated | None = None
 
     new_chat_members: list[User] | None = None
     left_chat_member: User | None = None
