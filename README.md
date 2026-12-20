@@ -121,14 +121,17 @@ BaleNex does not run an HTTP server for webhook delivery yet. Your application m
 
 ## Recently added Bale Bot API methods
 
-The development branch adds response handling for these methods announced in the Bale Bot API update:
+The development branch expands typed support for the official Bale Bot API:
 
-- `sendSticker` — converts a successful result to a `Message` model.
-- `setMySettings`, `setMyName`, `setMyDescription`, `setMyProfilePhoto`, and `removeMyProfilePhoto` — validate boolean results.
-- `getMyName` and `getMyDescription` remain available through dynamic method access; their results are currently returned as raw data.
-- `User` now includes the `can_join_groups` field returned by `getMe`, when present.
+- Bot profile and commands: typed results for `getMyName`, `getMyDescription`, `getMyShortDescription`, and `getMyCommands`; boolean validation for their setter/deletion methods.
+- Forum topics: `ForumTopic`, `ForumTopicCreated`, `message_thread_id`, and typed create/edit/delete topic results.
+- Message and chat administration: typed boolean results for delete, pin/unpin, chat title/description, and chat photo methods.
+- Payments: `inquireTransaction` and the `Transaction` model, including Bale's `userID` and `createdAt` API field names.
+- Media and profile uploads: typed `InputMedia*` models for media groups and `InputProfilePhotoStatic` for bot profile photos.
+- Stickers and keyboards: `StickerSet`, button `style` and `disabled` fields, and all documented reply-markup variants on messages.
+- `User` includes Bale's `has_main_web_app`, `has_topics_enabled`, and `allows_users_to_create_topics` fields, alongside `can_join_groups`.
 
-These methods can be called using snake_case or camelCase names, or through `call()`. Their complete parameter schemas are not yet enforced by dedicated wrappers. The new sticker/TGS flow still needs end-to-end verification against Bale's live API before being described as fully validated.
+All methods remain accessible through snake_case, camelCase, or `call()`. BaleNex intentionally does not invent schemas for undocumented response objects such as invite-link results or the undocumented `InputSticker` structure; those can still be passed as raw dictionaries and returned raw where no official response schema is given. The sticker/TGS flow still requires end-to-end verification against Bale's live API.
 
 ## Current implementation status
 
@@ -138,14 +141,14 @@ These methods can be called using snake_case or camelCase names, or through `cal
 - [x] File download foundation
 - [x] Long polling primitive
 - [x] Business API base path support
-- [ ] Typed models for the full documented object catalog
+- [x] Typed models for documented bot profile, forum topic, transaction, input media, profile photo, and sticker-set objects
 - [ ] Handler/dispatcher and filters
 - [ ] Dedicated typed wrappers and validation for every documented method
 - [ ] Webhook server integration examples and integration tests against Bale
 - [x] Basic response handling for the newly announced sticker and bot-profile methods
 - [ ] Full typed wrappers and parameter validation for the new bot settings/profile methods
 - [ ] End-to-end verification of animated TGS sticker uploads
-- [ ] Typed helpers for media groups and payments
+- [x] Typed input-media models for media groups and typed transaction result handling
 
 ## Scope
 
