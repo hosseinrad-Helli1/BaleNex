@@ -2,12 +2,21 @@ import httpx
 import pytest
 
 from balenex import BaleClient, InputFile
+from balenex.types import Message
 
 
 def make_client():
     http = httpx.AsyncClient(
         transport=httpx.MockTransport(
-            lambda request: httpx.Response(200, json={"ok": True, "result": True})
+            lambda request: httpx.Response(200, json={
+                "ok": True,
+                "result": {
+                    "message_id": 1,
+                    "date": 1700000000,
+                    "chat": {"id": 123, "type": "private"},
+                    "text": "Hello",
+                },
+            })
         )
     )
     return BaleClient("test-token", http_client=http), http
@@ -60,6 +69,7 @@ async def test_business_api_allows_documented_methods():
             text="Hello",
             business=True,
         )
-        assert result is True
+        assert isinstance(result, Message)
+        assert result.text == "Hello"
     finally:
         await http.aclose()
