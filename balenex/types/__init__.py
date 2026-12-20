@@ -1,6 +1,16 @@
 from .base import TelegramObject
 from .user import User
 from .bot import BotCommand, BotName, BotDescription, BotShortDescription
+from .forum import ForumTopic, ForumTopicCreated
+from .transaction import Transaction
+from .input_media import (
+    InputMediaPhoto,
+    InputMediaVideo,
+    InputMediaAnimation,
+    InputMediaAudio,
+    InputMediaDocument,
+)
+from .input_profile_photo import InputProfilePhotoStatic
 from .chat import Chat, ChatFullInfo, ChatPhoto
 from .message import Message, MessageEntity
 from .callback_query import CallbackQuery
@@ -16,6 +26,7 @@ from .media import (
     Voice,
     File,
     Sticker,
+    StickerSet,
 )
 
 from .contact import Contact
@@ -61,6 +72,15 @@ __all__ = [
     "BotName",
     "BotDescription",
     "BotShortDescription",
+    "ForumTopic",
+    "ForumTopicCreated",
+    "Transaction",
+    "InputMediaPhoto",
+    "InputMediaVideo",
+    "InputMediaAnimation",
+    "InputMediaAudio",
+    "InputMediaDocument",
+    "InputProfilePhotoStatic",
     "Chat",
     "ChatFullInfo",
     "ChatPhoto",
@@ -77,6 +97,7 @@ __all__ = [
     "Voice",
     "File",
     "Sticker",
+    "StickerSet",
     "Contact",
     "Location",
     "WebAppInfo",
