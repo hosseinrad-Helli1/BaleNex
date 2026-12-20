@@ -15,6 +15,9 @@ from .types.base import TelegramObject, _serialize_value
 from .types.chat import ChatFullInfo
 from .types.chat_member import ChatMember
 from .types.user import User
+from .types.bot import BotCommand, BotName, BotDescription, BotShortDescription
+from .types.forum import ForumTopic
+from .types.transaction import Transaction
 from .types.message import Message
 from .types.media import File
 from .types.misc import MessageId, WebhookInfo
@@ -39,9 +42,28 @@ RESULT_REGISTRY = {
     "setMyDescription": ResultSpec(result_type=bool),
     "setMyProfilePhoto": ResultSpec(result_type=bool),
     "removeMyProfilePhoto": ResultSpec(result_type=bool),
+    "setMyShortDescription": ResultSpec(result_type=bool),
+    "getMyName": ResultSpec(BotName),
+    "getMyDescription": ResultSpec(BotDescription),
+    "getMyShortDescription": ResultSpec(BotShortDescription),
+    "setMyCommands": ResultSpec(result_type=bool),
+    "getMyCommands": ResultSpec(BotCommand, is_list=True),
+    "deleteMyCommands": ResultSpec(result_type=bool),
     # getMyName and getMyDescription keep their raw results until their
     # response schemas are confirmed in the current official documentation.
     "getChat": ResultSpec(ChatFullInfo),
+    "createForumTopic": ResultSpec(ForumTopic),
+    "editForumTopic": ResultSpec(result_type=bool),
+    "deleteForumTopic": ResultSpec(result_type=bool),
+    "deleteMessage": ResultSpec(result_type=bool),
+    "pinChatMessage": ResultSpec(result_type=bool),
+    "unpinChatMessage": ResultSpec(result_type=bool),
+    "unpinAllChatMessages": ResultSpec(result_type=bool),
+    "setChatTitle": ResultSpec(result_type=bool),
+    "setChatDescription": ResultSpec(result_type=bool),
+    "deleteChatPhoto": ResultSpec(result_type=bool),
+    "exportChatInviteLink": ResultSpec(result_type=str),
+    "inquireTransaction": ResultSpec(Transaction),
     "getChatMember": ResultSpec(ChatMember),
     "getChatAdministrators": ResultSpec(ChatMember, is_list=True),
 
