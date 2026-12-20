@@ -1,6 +1,6 @@
-
 from .base import TelegramObject
 from .user import User
+from .bot import BotCommand, BotName, BotDescription, BotShortDescription
 from .chat import Chat, ChatFullInfo, ChatPhoto
 from .message import Message, MessageEntity
 from .callback_query import CallbackQuery
@@ -57,6 +57,10 @@ from .webapp import WebAppData
 __all__ = [
     "TelegramObject",
     "User",
+    "BotCommand",
+    "BotName",
+    "BotDescription",
+    "BotShortDescription",
     "Chat",
     "ChatFullInfo",
     "ChatPhoto",
